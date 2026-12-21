@@ -108,13 +108,13 @@ dialog{width:100%;border-radius:21px 21px 0 0;margin:auto 0 0}
 .ink-heart{position:absolute;left:48.2%;top:29.7%;width:3.7%;height:8%;color:var(--purple);background:#fff9f3;box-shadow:0 0 .25vw .18vw #fff9f3}
 .compact{display:none}
 @media(max-width:760px){
-.banner{aspect-ratio:1.42;}
-.paper{top:0;left:-24.6%;width:128%}
-.film{display:none}
-.compact{display:block;text-align:center;position:absolute;width:34%;left:20%;color:#08193e;font-weight:500;text-transform:uppercase;line-height:1.25;letter-spacing:.105em;font-size:2.15vw;background:#fff9f1;box-shadow:0 0 .8vw .6vw #fff9f1}
+.banner{aspect-ratio:16/9}
+.paper{top:0}
+.film img{left:0;transform:none;clip-path:none}
+.compact{display:block;text-align:center;position:absolute;width:34%;left:20%;color:#08193e;font-weight:500;text-transform:uppercase;line-height:1.25;letter-spacing:.105em;font-size:1.85vw;background:#fff9f1;box-shadow:0 0 .6vw .45vw #fff9f1}
 .date{top:20.3%;padding:1.1% 0;}
-.kind{top:65.4%;font-size:2.35vw;letter-spacing:.23em;padding:0.8% 0}
-.wish{top:72.4%;width:33%;text-transform:none;font:italic 3.42vw/1.18 Georgia,serif;letter-spacing:-.015em;padding:0.8% 2%;}
+.kind{top:65.4%;font-size:2vw;letter-spacing:.23em;padding:0.8% 0}
+.wish{top:72.4%;width:33%;text-transform:none;font:italic 2.85vw/1.18 Georgia,serif;letter-spacing:-.015em;padding:0.8% 2%;}
 }
 
 .end{flex-direction:column;gap:24px;padding-bottom:40px}
@@ -204,7 +204,7 @@ dialog{width:100%;border-radius:21px 21px 0 0;margin:auto 0 0}
 <div id="readerBody" tabindex="0"><div aria-live="polite"><p class="copy" id="full" dir="auto"></p><div class="byline" id="fullSig"></div></div></div>
 <div class="readerNav"><button id="prev">Previous</button><span id="pos"></span><button id="next">Next</button></div></div>
 </dialog>
-<script src="letters.js"></script>
+<script src="letters.js?v=8bcec8e"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), grid=$('grid'),dialog=$('dialog'),search=$('search');
