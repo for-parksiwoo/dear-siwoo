@@ -204,7 +204,7 @@ dialog{width:100%;border-radius:21px 21px 0 0;margin:auto 0 0}
 <div id="readerBody" tabindex="0"><div aria-live="polite"><p class="copy" id="full" dir="auto"></p><div class="byline" id="fullSig"></div></div></div>
 <div class="readerNav"><button id="prev">Previous</button><span id="pos"></span><button id="next">Next</button></div></div>
 </dialog>
-<script src="letters.js?v=4f1a8b6"></script>
+<script src="letters.js?v=f6f28aa"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), grid=$('grid'),dialog=$('dialog'),search=$('search');
@@ -229,6 +229,15 @@ for(const [place,num] of [...totals].sort(([a],[b])=>a.localeCompare(b,'en'))){
 const batch=12,storage='support-siwoo.apan2026.saved';
 let fav=new Set();
 try{fav=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
+// Preserve bookmarks saved before the origin was corrected.
+for(const n of notes){
+ if(n.country!=='Taiwan'||n.name!=='記得送你一朵花')continue;
+ const previousKey=[n.name,'Taipei City, Taiwan',n.original.slice(0,50)].join('|');
+ if(fav.delete(previousKey)){
+  fav.add(n.key);
+  try{localStorage.setItem(storage,JSON.stringify([...fav]))}catch{}
+ }
+}
 let only=false,lang=0,readerLang=0,index=0,page=0,results=[],detailList=[],pointer,origin;
 function make(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el}
 function showCopy(el,n,k){el.textContent=k?n.korean:n.original;el.lang=k?'ko':/[가-힣]/.test(n.original)?'ko':/[ぁ-ヿ]/.test(n.original)?'ja':/[一-龥]/.test(n.original)?'zh':/[ก-๛]/.test(n.original)?'th':/[ăâêôơưđạ-ỹ]/i.test(n.original)?'vi':''}
